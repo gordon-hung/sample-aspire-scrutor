@@ -1,6 +1,6 @@
-# ghlearning-aspire-scrutor-sample
+# sample-aspire-scrutor
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-scrutor-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-scrutor-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-scrutor-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-scrutor-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-scrutor-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-scrutor) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -32,11 +32,11 @@ If Redis fails, the cache decorators log the error and fall back to the inner re
 
 | Project | Responsibility |
 |---|---|
-| `Aspire.ScrutorSample.AppHost` | Aspire app host. Adds `Mongo`/`Mongodb`, `Redis` (with Redis Commander) and the RESTful project with `AddDotnetProject`. |
-| `Aspire.ScrutorSample.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
-| `Aspire.ScrutorSample.RESTful` | Web API. `UsersController` sends MediatR requests; a seed user `Gordon_Hung` is added at startup. |
-| `Aspire.ScrutorSample.Core` | Application layer: MediatR handlers (add, get, get by username, update password, login) and abstractions. |
-| `Aspire.ScrutorSample.Repositories` | MongoDB repository, the two Redis cache decorators, BCrypt hasher, id generator and the Scrutor registration (`AddScrutorSampleRepository`). |
+| `SampleAspireScrutor.AppHost` | Aspire app host. Adds `Mongo`/`Mongodb`, `Redis` (with Redis Commander) and the RESTful project with `AddDotnetProject`. |
+| `SampleAspireScrutor.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
+| `SampleAspireScrutor.RESTful` | Web API. `UsersController` sends MediatR requests; a seed user `Gordon_Hung` is added at startup. |
+| `SampleAspireScrutor.Core` | Application layer: MediatR handlers (add, get, get by username, update password, login) and abstractions. |
+| `SampleAspireScrutor.Repositories` | MongoDB repository, the two Redis cache decorators, BCrypt hasher, id generator and the Scrutor registration (`AddSampleAspireScrutorRepository`). |
 | `*.UnitTest` | Unit tests for Core, Repositories (MongoDB and Redis faked with NSubstitute, decoration order) and RESTful. No MongoDB or Redis server is needed. |
 
 ## API
@@ -59,10 +59,10 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and a contai
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.ScrutorSample.AppHost
+dotnet run --project SampleAspireScrutor.AppHost
 ```
 
-Use `Aspire.ScrutorSample.RESTful/Aspire.ScrutorSample.RESTful.http` or `/swagger` to try the API, and Redis Commander (from the Aspire dashboard) to watch the cache keys.
+Use `SampleAspireScrutor.RESTful/SampleAspireScrutor.RESTful.http` or `/swagger` to try the API, and Redis Commander (from the Aspire dashboard) to watch the cache keys.
 
 ## For AI agents
 

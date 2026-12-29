@@ -1,6 +1,6 @@
-# ghlearning-aspire-scrutor-sample
+# sample-aspire-scrutor
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-scrutor-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-scrutor-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-scrutor-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-scrutor-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-scrutor-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-scrutor) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor)
 
 [English](README.md) | **繁體中文**
 
@@ -32,11 +32,11 @@ Redis 發生錯誤時，快取裝飾器會記錄錯誤並改由內層 repository
 
 | 專案 | 職責 |
 |---|---|
-| `Aspire.ScrutorSample.AppHost` | Aspire app host。加入 `Mongo`/`Mongodb`、`Redis`（含 Redis Commander），並以 `AddDotnetProject` 加入 RESTful 專案。 |
-| `Aspire.ScrutorSample.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
-| `Aspire.ScrutorSample.RESTful` | Web API。`UsersController` 送出 MediatR 請求；啟動時會建立種子使用者 `Gordon_Hung`。 |
-| `Aspire.ScrutorSample.Core` | 應用層：MediatR handler（新增、查詢、依名稱查詢、修改密碼、登入）與抽象。 |
-| `Aspire.ScrutorSample.Repositories` | MongoDB repository、兩個 Redis 快取裝飾器、BCrypt 雜湊、id 產生器，以及 Scrutor 註冊（`AddScrutorSampleRepository`）。 |
+| `SampleAspireScrutor.AppHost` | Aspire app host。加入 `Mongo`/`Mongodb`、`Redis`（含 Redis Commander），並以 `AddDotnetProject` 加入 RESTful 專案。 |
+| `SampleAspireScrutor.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
+| `SampleAspireScrutor.RESTful` | Web API。`UsersController` 送出 MediatR 請求；啟動時會建立種子使用者 `Gordon_Hung`。 |
+| `SampleAspireScrutor.Core` | 應用層：MediatR handler（新增、查詢、依名稱查詢、修改密碼、登入）與抽象。 |
+| `SampleAspireScrutor.Repositories` | MongoDB repository、兩個 Redis 快取裝飾器、BCrypt 雜湊、id 產生器，以及 Scrutor 註冊（`AddSampleAspireScrutorRepository`）。 |
 | `*.UnitTest` | Core、Repositories（以 NSubstitute 模擬 MongoDB 與 Redis，並驗證裝飾順序）與 RESTful 的單元測試，不需要 MongoDB 或 Redis 伺服器。 |
 
 ## API
@@ -59,10 +59,10 @@ Redis 發生錯誤時，快取裝飾器會記錄錯誤並改由內層 repository
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.ScrutorSample.AppHost
+dotnet run --project SampleAspireScrutor.AppHost
 ```
 
-可用 `Aspire.ScrutorSample.RESTful/Aspire.ScrutorSample.RESTful.http` 或 `/swagger` 試用 API，並從 Aspire 儀表板開啟 Redis Commander 觀察快取鍵。
+可用 `SampleAspireScrutor.RESTful/SampleAspireScrutor.RESTful.http` 或 `/swagger` 試用 API，並從 Aspire 儀表板開啟 Redis Commander 觀察快取鍵。
 
 ## 給 AI 代理
 

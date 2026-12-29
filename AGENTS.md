@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-aspire-scrutor-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-aspire-scrutor**.
 
 ## Read the README first
 
@@ -15,18 +15,18 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-aspire-scrutor-sample`
-- Solution: `Aspire.ScrutorSample.sln`
+- GitHub: `gordon-hung/sample-aspire-scrutor`
+- Solution: `SampleAspireScrutor.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Projects:
-  - `Aspire.ScrutorSample.AppHost/Aspire.ScrutorSample.AppHost.csproj` (Aspire app host)
-  - `Aspire.ScrutorSample.Core.UnitTest/Aspire.ScrutorSample.Core.UnitTest.csproj` (tests)
-  - `Aspire.ScrutorSample.Core/Aspire.ScrutorSample.Core.csproj` (library)
-  - `Aspire.ScrutorSample.RESTful.UnitTest/Aspire.ScrutorSample.RESTful.UnitTest.csproj` (tests)
-  - `Aspire.ScrutorSample.RESTful/Aspire.ScrutorSample.RESTful.csproj` (web)
-  - `Aspire.ScrutorSample.Repositories.UnitTest/Aspire.ScrutorSample.Repositories.UnitTest.csproj` (tests)
-  - `Aspire.ScrutorSample.Repositories/Aspire.ScrutorSample.Repositories.csproj` (library)
-  - `Aspire.ScrutorSample.ServiceDefaults/Aspire.ScrutorSample.ServiceDefaults.csproj` (library)
+  - `SampleAspireScrutor.AppHost/SampleAspireScrutor.AppHost.csproj` (Aspire app host)
+  - `SampleAspireScrutor.Core.UnitTest/SampleAspireScrutor.Core.UnitTest.csproj` (tests)
+  - `SampleAspireScrutor.Core/SampleAspireScrutor.Core.csproj` (library)
+  - `SampleAspireScrutor.RESTful.UnitTest/SampleAspireScrutor.RESTful.UnitTest.csproj` (tests)
+  - `SampleAspireScrutor.RESTful/SampleAspireScrutor.RESTful.csproj` (web)
+  - `SampleAspireScrutor.Repositories.UnitTest/SampleAspireScrutor.Repositories.UnitTest.csproj` (tests)
+  - `SampleAspireScrutor.Repositories/SampleAspireScrutor.Repositories.csproj` (library)
+  - `SampleAspireScrutor.ServiceDefaults/SampleAspireScrutor.ServiceDefaults.csproj` (library)
 
 ## Build and test
 
@@ -54,5 +54,5 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - MediatR stays on 12.5.0, the last Apache-2.0 release. Do not upgrade to 13+ (commercial licence).
 - Unit tests must not need a running database or container; fake client interfaces with NSubstitute.
 - Handlers and repository implementations are `internal`; test projects see them through `InternalsVisibleTo` (plus `DynamicProxyGenAssembly2` for NSubstitute).
-- `AddScrutorSampleRepository` registers `UserRepository` and then `Decorate`s it twice; the last decorator registered is the outermost (`UserRedisCacheGetIdRepository`). `ServiceCollectionExtensionsUnitTest` guards this order.
+- `AddSampleAspireScrutorRepository` registers `UserRepository` and then `Decorate`s it twice; the last decorator registered is the outermost (`UserRedisCacheGetIdRepository`). `ServiceCollectionExtensionsUnitTest` guards this order.
 - StackExchange.Redis 3.x adds implicit conversions from `RedisValue` to spans, so `JsonSerializer.Deserialize` needs an explicit `(string)` cast.
