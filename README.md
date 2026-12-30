@@ -1,6 +1,6 @@
 # sample-aspire-scrutor
 
-[![.NET](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-scrutor) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor)
+[![.NET](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-scrutor/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-aspire-scrutor) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-scrutor)
 
 **English** | [繁體中文](README.zh-TW.md)
 
