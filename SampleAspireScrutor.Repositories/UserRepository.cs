@@ -1,4 +1,5 @@
-﻿using SampleAspireScrutor.Core;
+﻿using System.Text.RegularExpressions;
+using SampleAspireScrutor.Core;
 using SampleAspireScrutor.Core.Enums;
 using SampleAspireScrutor.Core.Models;
 using SampleAspireScrutor.Repositories.Extensions;
@@ -41,11 +42,11 @@ internal class UserRepository(
 		var builder = Builders<User>.Filter;
 		var filter = builder.Eq(x => x.Id, id);
 
-		var user = (await collection.FindAsync<User>(
+		using var cursor = await collection.FindAsync<User>(
 			filter: filter,
 			cancellationToken: cancellationToken)
-			.ConfigureAwait(false))
-			.FirstOrDefault(cancellationToken: cancellationToken);
+			.ConfigureAwait(false);
+		var user = await cursor.FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
 
 		return user is null
 			? null
@@ -62,13 +63,13 @@ internal class UserRepository(
 	{
 		var collection = GetCollection();
 		var builder = Builders<User>.Filter;
-		var filter = builder.Regex(x => x.Username, new BsonRegularExpression($"^{username}$", "i"));
+		var filter = builder.Regex(x => x.Username, new BsonRegularExpression($"^{Regex.Escape(username)}$", "i"));
 
-		var user = (await collection.FindAsync<User>(
+		using var cursor = await collection.FindAsync<User>(
 			filter: filter,
 			cancellationToken: cancellationToken)
-			.ConfigureAwait(false))
-			.FirstOrDefault(cancellationToken: cancellationToken);
+			.ConfigureAwait(false);
+		var user = await cursor.FirstOrDefaultAsync(cancellationToken).ConfigureAwait(false);
 
 		return user is null
 			? null

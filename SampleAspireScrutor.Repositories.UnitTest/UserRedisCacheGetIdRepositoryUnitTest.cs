@@ -63,7 +63,7 @@ public class UserRedisCacheGetIdRepositoryUnitTest
 	};
 
 	[Theory]
-	[MemberData(nameof(RedisFailures))]
+	[MemberData(nameof(RedisFailures), DisableDiscoveryEnumeration = true)]
 	public async Task GetIdAsync_WhenRedisFails_FallsBackToInner(Exception failure)
 	{
 		_database.KeyExistsAsync(Key, Arg.Any<CommandFlags>()).ThrowsAsync(failure);

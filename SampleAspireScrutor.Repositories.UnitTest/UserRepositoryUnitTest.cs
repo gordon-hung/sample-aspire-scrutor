@@ -3,6 +3,7 @@ using SampleAspireScrutor.Repositories.Models;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
+using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 
 using NSubstitute;
@@ -85,6 +86,26 @@ public class UserRepositoryUnitTest
 		SetupFind();
 
 		Assert.Null(await _sut.GetIdAsync("nobody"));
+	}
+
+	[Theory]
+	[InlineData("alice", true)]
+	[InlineData("ALICE", true)]
+	[InlineData("ali", false)]
+	[InlineData(".*", false)]
+	[InlineData("a....", false)]
+	public async Task GetIdAsync_MatchesTheWholeUsernameLiterally_IgnoringCase(string username, bool matchesAlice)
+	{
+		SetupFind();
+
+		await _sut.GetIdAsync(username);
+
+		var call = Assert.Single(_collection.ReceivedCalls(), c => c.GetMethodInfo().Name == nameof(IMongoCollection<User>.FindAsync));
+		var filter = Assert.IsType<FilterDefinition<User>>(call.GetArguments()[0], exactMatch: false);
+		var registry = BsonSerializer.SerializerRegistry;
+		var rendered = filter.Render(new RenderArgs<User>(registry.GetSerializer<User>(), registry));
+		var regex = Assert.Single(rendered.Elements).Value.AsRegex;
+		Assert.Equal(matchesAlice, regex.IsMatch("Alice"));
 	}
 
 	[Fact]
