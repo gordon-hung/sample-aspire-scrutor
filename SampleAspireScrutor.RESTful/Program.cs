@@ -51,4 +51,4 @@ using (var scope = app.Services.CreateScope())
 	await mediator.Send(new UserAddRequest(username, password), cts.Token).ConfigureAwait(false);
 }
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

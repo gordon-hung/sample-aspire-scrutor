@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SampleAspireScrutor.AppHost\SampleAspireScrutor.AppHost.csproj" />
     <ProjectReference Include="..\SampleAspireScrutor.RESTful\SampleAspireScrutor.RESTful.csproj" />
   </ItemGroup>
 

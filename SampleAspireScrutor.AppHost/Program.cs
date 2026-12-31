@@ -11,4 +11,4 @@ builder.AddDotnetProject("sample-aspire-scrutor-restful", "../SampleAspireScruto
 	.WaitFor(mongodb)
 	.WaitFor(redis);
 
-builder.Build().Run();
+await builder.Build().RunAsync().ConfigureAwait(false);
